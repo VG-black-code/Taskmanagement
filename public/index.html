@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Management Application</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero-brand">
+          <p class="eyebrow brand-name">VG-Visionary Growth</p>
+          <h1>Task planning built for focused, modern teams</h1>
+          <p class="subtitle">Organize priorities, automate due-date reminders, and keep every project moving with a clean workspace that feels fast, calm, and reliable.</p>
+        </div>
+      </header>
+
+      <main>
+        <section class="task-pane">
+          <div class="panel-stack">
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Task Builder</h2>
+                <p>Enter a new task, set a due date, and keep your work organized.</p>
+              </div>
+
+              <form id="task-form" class="task-form">
+                <label>
+                  Title
+                  <input id="title" type="text" placeholder="Design landing page" required />
+                </label>
+                <label>
+                  Description
+                  <textarea id="description" rows="3" placeholder="Add details for the task"></textarea>
+                </label>
+                <label>
+                  Due Date
+                  <input id="dueDate" type="date" />
+                </label>
+
+                <div class="form-actions">
+                  <button type="submit" class="button button-primary">Save Task</button>
+                  <button type="button" id="cancel-edit" class="button button-secondary hidden">Cancel</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Reminder Settings</h2>
+                <p>Save the email address that should receive due-date reminders.</p>
+              </div>
+
+              <form id="settings-form" class="task-form">
+                <label>
+                  Reminder Email
+                  <input id="reminderEmail" type="email" placeholder="you@example.com" />
+                </label>
+                <label>
+                  Time Zone
+                  <select id="timeZone">
+                    <option value="Asia/Kolkata" selected>India Standard Time (Asia/Kolkata)</option>
+                    <option value="">Use server default</option>
+                    <option value="UTC">UTC</option>
+                    <option value="Asia/Dubai">Asia/Dubai</option>
+                    <option value="Asia/Singapore">Asia/Singapore</option>
+                    <option value="Asia/Tokyo">Asia/Tokyo</option>
+                    <option value="Europe/London">Europe/London</option>
+                    <option value="Europe/Paris">Europe/Paris</option>
+                    <option value="Africa/Johannesburg">Africa/Johannesburg</option>
+                    <option value="America/New_York">America/New_York</option>
+                    <option value="America/Chicago">America/Chicago</option>
+                    <option value="America/Denver">America/Denver</option>
+                    <option value="America/Los_Angeles">America/Los_Angeles</option>
+                    <option value="America/Sao_Paulo">America/Sao_Paulo</option>
+                    <option value="Australia/Sydney">Australia/Sydney</option>
+                    <option value="Pacific/Auckland">Pacific/Auckland</option>
+                  </select>
+                </label>
+                <p class="helper-text">India Standard Time (Asia/Kolkata) is the default for due-date reminders unless you choose another zone.</p>
+
+                <div class="form-actions">
+                  <button type="submit" class="button button-primary">Save Settings</button>
+                </div>
+                <p id="settings-status" class="helper-text"></p>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel task-list-panel">
+            <div class="panel-header">
+              <h2>Tasks</h2>
+              <p>Your priorities are listed here. Mark them complete and manage progress.</p>
+            </div>
+
+            <div id="task-list" class="task-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
